@@ -3,8 +3,10 @@ kind: Service
 metadata:
   name: nginx-service
   namespace: sample-app
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
 spec:
-  type: LoadBalancer   # Use NodePort if not on cloud
+  type: LoadBalancer
   selector:
     app: nginx
   ports:
